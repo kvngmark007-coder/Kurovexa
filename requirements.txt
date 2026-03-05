@@ -1,0 +1,8 @@
+flask
+flask-cors
+bcrypt
+pyjwt
+python-dotenv
+requests
+urllib3
+cryptography

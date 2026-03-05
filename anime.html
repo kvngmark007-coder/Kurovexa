@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <title>Watch Anime — Kurovexa</title>
+    <link rel="stylesheet" href="css/style.css?v=114">
+    <link rel="stylesheet" href="css/kv-player.css?v=108">
+    <link rel="stylesheet" href="css/auth.css?v=108">
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700&display=swap"
+        rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+</head>
+
+<body>
+    <header id="header">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <div class="logo-wordmark">
+                    <span class="l">K</span><span class="l">U</span><span class="l">R</span><span
+                        class="l">O</span><span class="l">V</span><span class="l"
+                        style="transform: scaleX(-1); display: inline-block;">E</span><span class="l">X</span><span
+                        class="l">A</span>
+                </div>
+            </a>
+
+            <nav id="main-nav">
+                <a href="index.html">Home</a>
+                <a href="browse.html">Browse</a>
+                <a href="schedule.html">Schedule</a>
+            </nav>
+
+            <div class="search-wrap">
+                <span class="search-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <circle cx="11" cy="11" r="8" />
+                        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    </svg>
+                </span>
+                <input type="text" id="search-input" class="search-input" placeholder="Search anime…"
+                    autocomplete="off">
+                <div class="autocomplete" id="autocomplete"></div>
+            </div>
+
+            <div class="auth-nav" id="auth-nav"></div>
+
+            <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+
+        <div class="mobile-nav" id="mobile-nav">
+            <div class="mobile-search-wrap">
+                <span class="search-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <circle cx="11" cy="11" r="8" />
+                        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    </svg>
+                </span>
+                <input type="text" id="mobile-search-input" class="search-input" placeholder="Search anime…"
+                    autocomplete="off">
+            </div>
+
+            <div id="mobile-auth-nav"
+                style="border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 8px; margin-bottom: 12px; display: flex; flex-direction: column;">
+            </div>
+
+            <nav class="mobile-nav-links">
+                <a href="index.html">Home</a>
+                <a href="browse.html">Browse</a>
+                <a href="schedule.html">Schedule</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content" class="watch-container">
+        <div class="container">
+            <div class="watch-layout">
+                <!-- Episode List Sidebar (Left) -->
+                <aside class="watch-sidebar">
+                    <div class="ep-list-header">
+                        <span class="ep-list-title">Episodes</span>
+                        <div class="audio-toggle">
+                            <button class="audio-btn active" data-audio="sub">Sub</button>
+                            <button class="audio-btn" data-audio="dub">Dub</button>
+                        </div>
+                    </div>
+                    <div class="ep-search-wrap">
+                        <input type="text" id="ep-search-input" class="ep-search-input"
+                            placeholder="Search episode number or title..." autocomplete="off">
+                    </div>
+                    <div class="ep-list" id="ep-list">
+                        <!-- Episodes injected here -->
+                    </div>
+                </aside>
+
+                <!-- Player Main Area (Right) -->
+                <section class="watch-main">
+                    <div class="player-wrapper">
+                        <div id="player-area" class="player-placeholder">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                                stroke-linecap="round">
+                                <circle cx="12" cy="12" r="10" />
+                                <polygon points="10 8 16 12 10 16 10 8" />
+                            </svg>
+                            <span>Loading Player...</span>
+                        </div>
+                    </div>
+
+                    <!-- Server Selector Panel -->
+                    <div class="server-panel" id="server-panel" style="display:none;">
+                        <div class="server-panel-row">
+                            <div class="server-group" id="server-group-internal" style="display:none;">
+                                <span class="server-group-label">
+                                    <svg viewBox="0 0 16 16" fill="currentColor" width="12" height="12">
+                                        <circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"
+                                            fill="none" />
+                                        <path d="M8 4v4l3 2" stroke="currentColor" stroke-width="1.5"
+                                            stroke-linecap="round" fill="none" />
+                                    </svg>
+                                    Internal
+                                </span>
+                                <div class="server-btn-row" id="internal-servers"></div>
+                            </div>
+                            <div class="server-group" id="server-group-external" style="display:none;">
+                                <span class="server-group-label">
+                                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"
+                                        width="12" height="12">
+                                        <rect x="2" y="3" width="12" height="9" rx="1.5" />
+                                        <path d="M6 12l-.5 2M10 12l.5 2M4.5 14h7" />
+                                    </svg>
+                                    External
+                                </span>
+                                <div class="server-btn-row" id="external-servers"></div>
+                            </div>
+                            <div class="server-quality-wrap" id="quality-wrap" style="display:none;">
+                                <select class="server-quality-select" id="quality-select">
+                                    <option value="">Quality</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div id="server-loading" class="server-loading" style="display:none;">
+                            <span class="server-loading-dot"></span>
+                            <span>Loading streams…</span>
+                        </div>
+                        <div id="server-error" class="server-error" style="display:none;"></div>
+                    </div>
+
+                    <div class="watch-player-info">
+                        <div class="watch-title-row">
+                            <div id="current-ep-label" class="watch-ep-label">Episode 1</div>
+                        </div>
+                        <h2 id="current-ep-title" class="watch-ep-title">Loading...</h2>
+                        <div id="current-ep-filler-warn"
+                            style="display:none; color: #facc15; font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 8px;">
+                            You are watching a filler episode</div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Bottom: Anime Details + Recommended Sidebar -->
+            <div class="watch-bottom-layout">
+                <!-- Anime Detailed Info -->
+                <div id="anime-details" class="anime-detail-card">
+                    <!-- Data injected here -->
+                </div>
+
+                <!-- Recommended Sidebar -->
+                <aside class="watch-rec-sidebar">
+                    <div class="sidebar-title">Recommended</div>
+                    <div id="rec-list" class="rec-list">
+                        <!-- Injected by JS -->
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <a href="index.html" class="logo" style="margin-bottom:0">
+                <div class="logo-wordmark">
+                    <span class="l">K</span><span class="l">U</span><span class="l">R</span><span
+                        class="l">O</span><span class="l">V</span><span class="l"
+                        style="transform: scaleX(-1); display: inline-block;">E</span><span class="l">X</span><span
+                        class="l">A</span>
+                </div>
+            </a>
+            <p class="footer-brand-desc">Your premium destination for anime streaming. Watch thousands of titles subbed
+                and dubbed in crystal-clear HD &mdash; free, always.</p>
+
+            <div class="footer-links-row">
+                <a href="index.html">Home</a>
+                <a href="browse.html">Browse</a>
+                <a href="schedule.html">Schedule</a>
+            </div>
+
+            <div class="footer-links-row">
+                <a href="terms.html">Terms of Use</a>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="dmca.html">DMCA</a>
+            </div>
+
+            <div class="footer-author">
+                <span>Developer: Walter</span>
+                <a href="https://github.com/walterwhite-69" target="_blank" rel="noopener">GitHub: walterwhite-69</a>
+            </div>
+
+            <div class="footer-bottom">
+                <span class="footer-copy">© 2026 Kurovexa. All rights reserved.</span>
+                <span class="footer-disclaimer">Kurovexa does not store any video files. All content is sourced from
+                    third-party providers.</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/api.js?v=119"></script>
+    <script src="js/anime.js?v=132"></script>
+    <script src="https://www.google.com/recaptcha/api.js?render=6LfzHX8sAAAAAN70WElpj4nM__wxhllZQNZCAFGb" async
+        defer></script>
+    <script src="js/auth.js?v=117"></script>
+</body>
+
+</html>
