@@ -39,7 +39,9 @@ It proxies episode data through your own backend so nothing leaks your API sourc
 
 ## Sources
 
-Episodes are sourced through the connected anime API. Supported providers include:
+Episodes are sourced through the connected anime API. Kurovexa is built to work with the **[Miruro API](https://github.com/walterwhite-69/Miruro-API)** — a self-hostable anime data + streaming API. Deploy your own instance and point `ANIME_API_URL` at it.
+
+Supported providers (via the API):
 
 | Provider | Type |
 |---|---|
@@ -101,7 +103,7 @@ ANIME_API_URL=YOUR_DEPLOYED_ANIME_API_URL
 - **Turso** — [turso.tech](https://turso.tech) — free SQLite edge DB, get URL + token from dashboard
 - **AniList OAuth** — [anilist.co/settings/developer](https://anilist.co/settings/developer) — create an API client
 - **reCAPTCHA v3** — [google.com/recaptcha](https://www.google.com/recaptcha) — v3 site + secret keys
-- **Anime API** — deploy your own instance of a compatible anime API (e.g. a fork of consumet or similar)
+- **Anime API** — deploy your own instance of **[Miruro API](https://github.com/walterwhite-69/Miruro-API)** and use its URL here
 
 ### 4. Run locally
 
