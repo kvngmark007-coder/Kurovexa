@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="https://kurovexa.vercel.app/favicon.svg" width="256" height="256" alt="Kurovexa Logo" />
+<img src="https://chanime.vercel.app/favicon.svg" width="256" height="256" alt="Chanime Logo" />
 
-# Kurovexa
+# Chanime
 
 **A clean, fast, and privacy-focused anime streaming site.**  
 Built with vanilla HTML/CSS/JS and a Python Flask backend.
@@ -17,7 +17,7 @@ Built with vanilla HTML/CSS/JS and a Python Flask backend.
 
 ## What is this?
 
-Kurovexa is a self-hosted anime streaming platform. No ads, no clutter. Just anime.
+Chanime is a self-hosted anime streaming platform. No ads, no clutter. Just anime.
 
 It proxies episode data through your own backend so nothing leaks your API source. All API traffic is encrypted end-to-end using AES-256-GCM — requests and responses are both encrypted blobs, unreadable in the network tab.
 
@@ -72,8 +72,8 @@ Episodes are sourced through the connected anime API. Supported providers includ
 ### 1. Clone the repo
 
 ```bash
-git clone https://github.com/walterwhite-69/Kurovexa.git
-cd Kurovexa
+git clone https://github.com/walterwhite-69/Chanime.git
+cd Chanime
 ```
 
 ### 2. Install dependencies
@@ -138,7 +138,7 @@ Nobody looking at the network tab sees raw API endpoints or responses.
 ## Project Structure
 
 ```
-Kurovexa/
+Chanime/
 ├── server.py                          # Flask backend
 ├── vercel.json                        # Vercel deployment config
 ├── requirements.txt
@@ -166,7 +166,7 @@ Kurovexa/
 
 Connect your AniList account from the profile page. Once linked:
 
-- Your watching/completed/planned lists sync with Kurovexa
+- Your watching/completed/planned lists sync with Chanime
 - Episode progress is tracked and saved back to AniList automatically
 - Stats (total episodes watched, mean score, etc.) show on your profile
 

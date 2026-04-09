@@ -26,7 +26,7 @@ ANILIST_REDIRECT_URI = os.getenv("ANILIST_REDIRECT_URI", "http://localhost:5500/
 
 RECAPTCHA_SECRET = os.getenv('RECAPTCHA_SECRET', '')
 
-_key_material = (JWT_SECRET + ':kurovexa-aes-v1').encode('utf-8')
+_key_material = (JWT_SECRET + ':chanime-aes-v1').encode('utf-8')
 SESSION_AES_KEY = hashlib.sha256(_key_material).digest()  # 32 bytes = AES-256
 SESSION_AES_B64 = base64.b64encode(SESSION_AES_KEY).decode('utf-8')
 print(f"  [SECURITY] AES session key derived (deterministic, from JWT_SECRET)")
@@ -363,11 +363,12 @@ def anilist_callback():
         except Exception:
             return "Invalid session", 401
 
+    redirect_uri = ANILIST_REDIRECT_URI if ANILIST_REDIRECT_URI and 'http' in ANILIST_REDIRECT_URI else f"{get_base_url()}/api/auth/anilist/callback"
     data = urllib.parse.urlencode({
         'grant_type': 'authorization_code',
         'client_id': ANILIST_CLIENT_ID,
         'client_secret': ANILIST_CLIENT_SECRET,
-        'redirect_uri': ANILIST_REDIRECT_URI,
+        'redirect_uri': redirect_uri,
         'code': code
     }).encode('utf-8')
     
@@ -473,7 +474,7 @@ def anilist_callback():
         <div class="card">
             <div class="loader"></div>
             <h2 style="margin:0; font-size: 1.2rem; font-weight: 500;">Login Successful</h2>
-            <p style="opacity:0.6; font-size: 0.9rem; margin-top: 8px;">Authenticating with Kurovexa...</p>
+            <p style="opacity:0.6; font-size: 0.9rem; margin-top: 8px;">Authenticating with Chanime...</p>
         </div>
         <script>
             try {{
@@ -722,7 +723,7 @@ def proxy_image():
         return 'Bad request', 400
     try:
         req = urllib.request.Request(url, headers={
-            'User-Agent': 'Mozilla/5.0 (compatible; Kurovexa/1.0)',
+            'User-Agent': 'Mozilla/5.0 (compatible; Chanime/1.0)',
         })
         with urllib.request.urlopen(req, timeout=10) as r:
             data = r.read()
@@ -780,7 +781,7 @@ def anilist_save():
                     'Authorization': 'Bearer ' + al_auth['anilist_token'],
                     'Content-Type': 'application/json',
                     'Accept': 'application/json',
-                    'User-Agent': 'Kurovexa/1.0'
+                    'User-Agent': 'Chanime/1.0'
                 }, method='POST')
             with urllib.request.urlopen(check_req, timeout=8) as check_resp:
                 check_res_data = json.loads(check_resp.read())
@@ -855,5 +856,5 @@ def static_files(path):
     return resp
 
 if __name__ == '__main__':
-    print('\n  Kurovexa -> http://localhost:5500\n')
+    print('\n  Chanime -> http://localhost:5500\n')
     app.run(port=5500, debug=False)

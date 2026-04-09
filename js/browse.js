@@ -52,12 +52,11 @@ function buildCard(anime) {
 function makeSkeletons(count, parentId) {
     const p = document.getElementById(parentId);
     if (!p) return;
-    p.innerHTML = Array(count).fill('').map(() => `
-      <div class="skel-card" style="width: 100%;">
-        <div class="skeleton skel-poster"></div>
-        <div class="skeleton skel-line" style="margin-top:10px;"></div>
-        <div class="skeleton skel-line skel-line-sm"></div>
-      </div>`).join('');
+    p.innerHTML = `
+      <div class="loading-center">
+        <img src="assets/loading.gif" alt="Loading" width="48" height="48">
+        <span>Loading browse results...</span>
+      </div>`;
 }
 
 function initGenres() {
@@ -130,7 +129,7 @@ async function loadResults() {
     try {
         let res;
         if (activeFilters.query && !activeFilters.genres.length && activeFilters.sort === 'TRENDING_DESC' && !activeFilters.season && !activeFilters.status) {
-            res = await Kurovexa.search(activeFilters.query, currentPage, 20);
+            res = await Chanime.search(activeFilters.query, currentPage, 20);
         } else {
             const f = { page: currentPage, per_page: 20, sort: activeFilters.sort };
             if (activeFilters.query) f.query = activeFilters.query;
@@ -139,7 +138,7 @@ async function loadResults() {
             }
             if (activeFilters.season) f.season = activeFilters.season;
             if (activeFilters.status) f.status = activeFilters.status;
-            res = await Kurovexa.filter(f);
+            res = await Chanime.filter(f);
         }
 
         const items = Array.isArray(res) ? res : (res.results || res.data || []);
@@ -180,7 +179,7 @@ function initSearch() {
         if (q.length < 2) { box.classList.remove('open'); return; }
         searchTimer = setTimeout(async () => {
             try {
-                const data = await Kurovexa.suggest(q);
+                const data = await Chanime.suggest(q);
                 const items = Array.isArray(data) ? data : (data.results || data.data || []);
                 if (!items.length) { box.classList.remove('open'); return; }
                 box.innerHTML = items.slice(0, 7).map(a => `<div class="autocomplete-item" onclick="location.href='anime.html?id=${a.id}'"><img src="${a.poster || a.coverImage?.large || ''}"><div class="autocomplete-item-title">${a.title || titleOf(a)}</div></div>`).join('');

@@ -23,7 +23,7 @@ const PROVIDER_NAMES = {
 // Priority order (best → fallback)
 const PROVIDER_ORDER = ['kiwi', 'arc', 'zoro', 'hop', 'jet'];
 
-const PROXY_BASE = 'https://proxy-kurovexa.vercel.app/proxy/';
+const PROXY_BASE = 'https://proxy-chanime.vercel.app/proxy/';
 
 function b64e(s) {
     return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -66,8 +66,8 @@ async function loadAnime() {
 
     try {
         const [info, episodes] = await Promise.all([
-            Kurovexa.info(animeId),
-            Kurovexa.episodes(animeId)
+            Chanime.info(animeId),
+            Chanime.episodes(animeId)
         ]);
 
         animeData = info;
@@ -100,7 +100,7 @@ async function loadAnime() {
             if (dubBtn) { dubBtn.style.opacity = '0.4'; dubBtn.title = 'No dub episodes available'; }
         }
 
-        document.title = `${titleOf(animeData)} — Kurovexa`;
+        document.title = `${titleOf(animeData)} — Chanime`;
     } catch (e) {
         console.error('Failed to load anime info', e);
         $('#main-content').innerHTML = '<div class="container" style="padding:100px 0;text-align:center;"><h2 style="color:var(--accent-red)">Failed to load anime.</h2><p>Please try again later.</p></div>';
@@ -129,7 +129,7 @@ window.resolveSeason = async function (event, title, slug) {
 
     try {
         // Try to search for this specific season title
-        const results = await Kurovexa.search(title, 1, 5);
+        const results = await Chanime.search(title, 1, 5);
         const list = Array.isArray(results) ? results : (results.results || results.data || []);
 
         // Try to find a good match in search results
@@ -402,7 +402,7 @@ async function loadAllProviderStreams(episodeId, epNum) {
     const results = await Promise.allSettled(
         Object.entries(providerEpIds).map(async ([provKey, epId]) => {
             try {
-                const data = await Kurovexa.watch(provKey, animeId, currentAudio, epId);
+                const data = await Chanime.watch(provKey, animeId, currentAudio, epId);
 
                 // Aggressively capture intro/outro regardless of which provider is picked
                 if (data.intro && data.intro.start !== undefined) {
@@ -1530,7 +1530,7 @@ function setPlayerLoading() {
         <div style="position:relative;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#000;">
             ${bgImage ? `<img src="${bgImage}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.4;filter:blur(4px);" alt="Loading">` : ''}
             <div style="position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;z-index:2;">
-                <div class="player-spinner"></div>
+                <img class="player-loading-gif" src="assets/loading.gif" alt="Loading" width="72" height="72">
                 <span style="color:#fff;font-size:0.95rem;font-weight:600;text-shadow:0 2px 8px rgba(0,0,0,0.8);">Loading Episode…</span>
             </div>
         </div>`;
@@ -1640,7 +1640,7 @@ function initSearch() {
         if (q.length < 2) { box.classList.remove('open'); return; }
         searchTimer = setTimeout(async () => {
             try {
-                const data = await Kurovexa.suggest(q);
+                const data = await Chanime.suggest(q);
                 const items = Array.isArray(data) ? data : (data.suggestions || data.results || data.data || []);
                 if (!items.length) { box.classList.remove('open'); return; }
                 box.innerHTML = items.slice(0, 7).map(a => {
@@ -1692,7 +1692,7 @@ async function loadRecommendations() {
         // Fallback to internal API if external fails
         if (!res.ok) {
             console.warn('Yumero API failed, falling back to internal...');
-            const internalData = await Kurovexa.recs(targetId);
+            const internalData = await Chanime.recs(targetId);
             renderRecs(internalData.recommendations || internalData || []);
             return;
         }
@@ -1703,7 +1703,7 @@ async function loadRecommendations() {
         console.error('Failed to load Yumero recs', e);
         // Final fallback try
         try {
-            const internalData = await Kurovexa.recs(targetId);
+            const internalData = await Chanime.recs(targetId);
             renderRecs(internalData.recommendations || internalData || []);
         } catch (e2) {
             list.innerHTML = '<div style="color:var(--text-muted);font-size:0.82rem;padding:10px 0;">Failed to load recommendations.</div>';

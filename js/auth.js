@@ -1,5 +1,5 @@
 /* ─────────────────────────────────────────────────────
-   Kurovexa Auth — auth.js
+   Chanime Auth — auth.js
    Handles: modal open/close, register, login, /me check,
             logout (clear JWT + redirect home)
    Depends on: css/auth.css
@@ -31,7 +31,7 @@ const SQLI_RE = /(\b(select|insert|update|delete|drop|union|exec|cast|convert|de
 function hasSQLI(val) { return SQLI_RE.test(val); }
 
 // ── Init ──────────────────────────────────────────────────────────
-console.log('[Auth] Script loading...');
+console.log('[Auth] Script initialized.');
 function runInit() {
     console.log('[Auth] Initializing UI and state...');
     injectAuthUI();
@@ -54,7 +54,7 @@ function injectAuthUI() {
         <button class="auth-modal-close" id="auth-close" aria-label="Close">✕</button>
 
         <div class="auth-modal-logo">
-            <span class="auth-modal-logo-text">KUROVEXA</span>
+            <span class="auth-modal-logo-text">CHANIME</span>
         </div>
 
         <div class="auth-tabs">
@@ -269,7 +269,7 @@ async function handleRegister() {
     localStorage.setItem('kv_token', data.token);
     closeAuthModal();
     await initAuth();
-    showAuthToast(`Welcome to Kurovexa, ${data.username}! 🎉`);
+    showAuthToast(`Welcome to Chanime, ${data.username}! 🎉`);
 }
 
 function setLoading(btnId, loading) {
@@ -303,7 +303,7 @@ async function openAnilistAuth(type) {
 }
 
 window.addEventListener('message', async (e) => {
-    console.log("Kurovexa Auth Message Received:", e.origin, e.data);
+    console.log("Chanime Auth Message Received:", e.origin, e.data);
 
     // Lenient check for local dev hostnames
     const isLocal = (url) => url.includes('localhost') || url.includes('127.0.0.1');

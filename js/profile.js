@@ -1,4 +1,4 @@
-// profile.js - Kurovexa Asset Customizer Logic
+// profile.js - Chanime Asset Customizer Logic
 
 let currentAssets = { avatars: {}, backgrounds: {} };
 let profileData = null;
@@ -151,7 +151,7 @@ function openAssetModal(type) {
     const categories = Object.keys(assetsData).sort();
 
     if (categories.length === 0) {
-        gridContainer.innerHTML = '<p style="color:rgba(255,255,255,0.5);">Assets are still loading... please try again in a moment.</p>';
+        gridContainer.innerHTML = '<div class="loading-center"><img src="assets/loading.gif" alt="Loading" width="28" height="28"><span>Loading assets... please try again in a moment.</span></div>';
     }
 
     categories.forEach(category => {

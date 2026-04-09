@@ -405,10 +405,8 @@
     display: none;
     width: 18px;
     height: 18px;
-    border: 2px solid rgba(255, 255, 255, .3);
-    border-top-color: #fff;
-    border-radius: 50%;
-    animation: spin .7s linear infinite;
+    background: url("assets/loading.gif") center center no-repeat;
+    background-size: contain;
     margin: 0 auto;
 }
 

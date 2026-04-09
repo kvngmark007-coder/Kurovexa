@@ -19,18 +19,22 @@ async function getReCaptchaToken(action) {
 class CryptoManager {
     constructor() {
         this.key = null;
+        this.keyB64 = null;
         this.initPromise = this.init();
+        this.initialized = false;
     }
 
     async init() {
         const meta = document.querySelector('meta[name="k-session"]');
         if (!meta || !meta.content) {
             console.warn("[Crypto] No session key found, falling back to unencrypted API if possible.");
+            this.initialized = true;
             return;
         }
 
+        this.keyB64 = meta.content;
         try {
-            const rawKey = this.base64ToArrayBuffer(meta.content);
+            const rawKey = this.base64ToArrayBuffer(this.keyB64);
             this.key = await window.crypto.subtle.importKey(
                 "raw",
                 rawKey,
@@ -38,8 +42,11 @@ class CryptoManager {
                 false,
                 ["encrypt", "decrypt"]
             );
+            this.initialized = true;
+            console.log("[Crypto] Session key initialized successfully");
         } catch (e) {
             console.error("[Crypto] Key import failed:", e);
+            this.initialized = true;
         }
     }
 
@@ -100,25 +107,34 @@ class CryptoManager {
 const cryptoInstance = new CryptoManager();
 
 async function decompressGzip(buffer) {
-
     if (typeof DecompressionStream !== 'undefined') {
-        const ds = new DecompressionStream('gzip');
-        const writer = ds.writable.getWriter();
-        writer.write(new Uint8Array(buffer));
-        writer.close();
-        const response = new Response(ds.readable);
-        return await response.arrayBuffer();
-    } else {
-
-        console.warn("[Crypto] DecompressionStream not supported");
-        return buffer;
+        try {
+            const ds = new DecompressionStream('gzip');
+            const writer = ds.writable.getWriter();
+            writer.write(new Uint8Array(buffer));
+            writer.close();
+            const response = new Response(ds.readable);
+            return await response.arrayBuffer();
+        } catch (e) {
+            console.warn('[Crypto] Gzip decompression failed, falling back to raw buffer', e);
+            return buffer;
+        }
     }
+
+    console.warn("[Crypto] DecompressionStream not supported");
+    return buffer;
 }
 
 async function fetchAPI(path) {
+    // Wait for crypto initialization to complete
     await cryptoInstance.initPromise;
+    
+    if (!cryptoInstance.initialized) {
+        console.warn("[fetchAPI] Crypto initialization failed, falling back to unencrypted");
+    }
 
-    if (cryptoInstance.key) {
+    if (cryptoInstance.key && cryptoInstance.keyB64) {
+        // Use encrypted secure proxy
 
         const payload = {
             path: path,
@@ -129,31 +145,37 @@ async function fetchAPI(path) {
         };
 
         const encryptedB64 = await cryptoInstance.encryptPayload(payload);
-        const res = await fetch(`/api/secure/pipe?e=${encodeURIComponent(encryptedB64)}`);
-
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-
-        const responseB64 = await res.text();
-        const decryptedBytes = await cryptoInstance.decryptResponse(responseB64);
-
         try {
-            const decompressedBytes = await decompressGzip(decryptedBytes);
-            const jsonText = new TextDecoder().decode(decompressedBytes);
-            return JSON.parse(jsonText);
-        } catch (e) {
-            console.error("[Crypto] Failed to decompress/parse response", e);
-            throw e;
-        }
-    } else {
+            const res = await fetch(`/api/secure/pipe?e=${encodeURIComponent(encryptedB64)}`);
 
-        const headers = {};
-        const res = await fetch(API_BASE + path, { headers });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        return res.json();
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+            const responseB64 = await res.text();
+            const decryptedBytes = await cryptoInstance.decryptResponse(responseB64);
+
+            try {
+                const decompressedBytes = await decompressGzip(decryptedBytes);
+                const jsonText = new TextDecoder().decode(decompressedBytes);
+                return JSON.parse(jsonText);
+            } catch (e) {
+                console.error("[Crypto] Failed to decompress/parse response", e);
+                throw e;
+            }
+        } catch (e) {
+            console.error("[fetchAPI] Secure proxy request failed:", e);
+            // Fallback to unencrypted
+            console.warn("[fetchAPI] Falling back to unencrypted API after secure pipe failure");
+        }
     }
+    
+    // Fallback: use unencrypted API
+    const headers = {};
+    const res = await fetch(API_BASE + path, { headers });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return res.json();
 }
 
-const Kurovexa = {
+const Chanime = {
     spotlight: () => fetchAPI('/spotlight'),
     trending: (page = 1, per = 20) => fetchAPI(`/trending?page=${page}&per_page=${per}`),
     popular: (page = 1, per = 20) => fetchAPI(`/popular?page=${page}&per_page=${per}`),
@@ -181,7 +203,7 @@ const Kurovexa = {
         fetchAPI(`/watch/${provider}/${anilistId}/${audio}/${episodeId}`),
 };
 
-window.Kurovexa = Kurovexa;
+window.Chanime = Chanime;
 
 function showToast(title, message, type = 'success') {
     let container = document.getElementById('toast-container');

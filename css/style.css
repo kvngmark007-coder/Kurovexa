@@ -709,13 +709,6 @@ ol {
     animation: spin 0.7s linear infinite;
 }
 
-.loading-center {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 48px;
-}
-
 /* ── Redirection Overlay ────────────────────────────────────── */
 .redirect-overlay {
     position: fixed;
@@ -2116,14 +2109,42 @@ footer {
 
 /* Player Area */
 .player-wrapper {
-    background: #000;
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-    aspect-ratio: 16/9;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-    border: 1px solid var(--border);
-    margin-bottom: 24px;
     position: relative;
+    aspect-ratio: 16/9;
+    margin-bottom: 24px;
+    max-width: 100%;
+}
+
+.outer-shape {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(45deg, #a020f0 0%, #ff0000 100%);
+    clip-path: url(#pincushion);
+}
+
+.inner-video-container {
+    position: relative;
+    width: 98.5%;
+    height: 96.5%;
+    background-color: #000;
+    clip-path: url(#pincushion);
+    overflow: hidden;
+}
+
+.inner-border {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 1px solid #000;
+    clip-path: url(#pincushion);
+    pointer-events: none;
+    z-index: 2;
 }
 
 .player-placeholder {
@@ -2483,6 +2504,44 @@ footer {
     border-top-color: var(--accent-v);
     border-radius: 50%;
     animation: spin 0.9s linear infinite;
+}
+
+.player-loading-gif {
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
+}
+
+.loading-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px 0;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+.loading-center img,
+.loader-inline,
+.server-loading-gif {
+    width: auto;
+    height: auto;
+    max-width: 32px;
+    max-height: 32px;
+    object-fit: contain;
+}
+
+.loading-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.loader-inline {
+    width: 18px;
+    height: 18px;
 }
 
 @keyframes spin {

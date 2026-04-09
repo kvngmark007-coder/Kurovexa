@@ -3,8 +3,8 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-    <title>Watch Anime — Kurovexa</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Watch Anime — Chanime</title>
     <link rel="stylesheet" href="css/style.css?v=114">
     <link rel="stylesheet" href="css/kv-player.css?v=108">
     <link rel="stylesheet" href="css/auth.css?v=108">
@@ -22,10 +22,8 @@
         <div class="container">
             <a href="index.html" class="logo">
                 <div class="logo-wordmark">
-                    <span class="l">K</span><span class="l">U</span><span class="l">R</span><span
-                        class="l">O</span><span class="l">V</span><span class="l"
-                        style="transform: scaleX(-1); display: inline-block;">E</span><span class="l">X</span><span
-                        class="l">A</span>
+                    <span class="l">C</span><span class="l">H</span><span class="l">A</span><span
+                        class="l">N</span><span class="l">I</span><span class="l">M</span><span class="l">E</span>
                 </div>
             </a>
 
@@ -102,15 +100,16 @@
                 <!-- Player Main Area (Right) -->
                 <section class="watch-main">
                     <div class="player-wrapper">
-                        <div id="player-area" class="player-placeholder">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-                                stroke-linecap="round">
-                                <circle cx="12" cy="12" r="10" />
-                                <polygon points="10 8 16 12 10 16 10 8" />
-                            </svg>
-                            <span>Loading Player...</span>
+                    <div class="outer-shape">
+                        <div class="inner-video-container">
+                            <div id="player-area" class="player-placeholder">
+                                <img class="player-loading-gif" src="assets/loading.gif" alt="Loading" width="72" height="72">
+                                <span>Loading Player...</span>
+                            </div>
+                            <div class="inner-border"></div>
                         </div>
                     </div>
+                </div>
 
                     <!-- Server Selector Panel -->
                     <div class="server-panel" id="server-panel" style="display:none;">
@@ -145,7 +144,7 @@
                             </div>
                         </div>
                         <div id="server-loading" class="server-loading" style="display:none;">
-                            <span class="server-loading-dot"></span>
+                            <img class="server-loading-gif" src="assets/loading.gif" alt="Loading" width="20" height="20">
                             <span>Loading streams…</span>
                         </div>
                         <div id="server-error" class="server-error" style="display:none;"></div>
@@ -155,7 +154,12 @@
                         <div class="watch-title-row">
                             <div id="current-ep-label" class="watch-ep-label">Episode 1</div>
                         </div>
-                        <h2 id="current-ep-title" class="watch-ep-title">Loading...</h2>
+                        <h2 id="current-ep-title" class="watch-ep-title">
+                            <span class="loading-inline">
+                                <img class="loader-inline" src="assets/loading.gif" alt="Loading" width="18" height="18">
+                                Loading episode info…
+                            </span>
+                        </h2>
                         <div id="current-ep-filler-warn"
                             style="display:none; color: #facc15; font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 8px;">
                             You are watching a filler episode</div>
@@ -212,18 +216,27 @@
             </div>
 
             <div class="footer-bottom">
-                <span class="footer-copy">© 2026 Kurovexa. All rights reserved.</span>
-                <span class="footer-disclaimer">Kurovexa does not store any video files. All content is sourced from
+                <span class="footer-copy">© 2026 Chanime. All rights reserved.</span>
+                <span class="footer-disclaimer">Chanime does not store any video files. All content is sourced from
                     third-party providers.</span>
             </div>
         </div>
     </footer>
+
+    <svg width="0" height="0" aria-hidden="true" focusable="false">
+        <defs>
+            <clipPath id="pincushion" clipPathUnits="objectBoundingBox">
+                <path d="M 0,0 Q 0.5,0.1 1,0 L 1,1 Q 0.5,0.9 0,1 Z" />
+            </clipPath>
+        </defs>
+    </svg>
 
     <script src="js/api.js?v=119"></script>
     <script src="js/anime.js?v=132"></script>
     <script src="https://www.google.com/recaptcha/api.js?render=6LfzHX8sAAAAAN70WElpj4nM__wxhllZQNZCAFGb" async
         defer></script>
     <script src="js/auth.js?v=117"></script>
+    <script src="js/pwa.js" defer></script>
 </body>
 
 </html>

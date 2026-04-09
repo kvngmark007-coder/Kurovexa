@@ -1,0 +1,38 @@
+{
+  "name": "Chanime",
+  "short_name": "Chanime",
+  "description": "Stream anime on any device with Chanime.",
+  "start_url": "index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#07070f",
+  "theme_color": "#07070f",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Browse Anime",
+      "short_name": "Browse",
+      "description": "Search and browse anime titles",
+      "url": "browse.html"
+    },
+    {
+      "name": "Airing Schedule",
+      "short_name": "Schedule",
+      "description": "See the latest anime airing schedule",
+      "url": "schedule.html"
+    },
+    {
+      "name": "Profile",
+      "short_name": "Profile",
+      "description": "View your user profile and settings",
+      "url": "profile.html"
+    }
+  ]
+}

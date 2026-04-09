@@ -19,12 +19,11 @@ function stripHtml(html) {
 function makeSkeletons(count, parentId) {
   const p = document.getElementById(parentId);
   if (!p) return;
-  p.innerHTML = Array(count).fill('').map(() => `
-    <div class="skel-card">
-      <div class="skeleton skel-poster"></div>
-      <div class="skeleton skel-line" style="margin-top:10px;"></div>
-      <div class="skeleton skel-line skel-line-sm"></div>
-    </div>`).join('');
+  p.innerHTML = `
+    <div class="loading-center">
+      <img src="assets/loading.gif" alt="Loading" width="48" height="48">
+      <span>Loading content...</span>
+    </div>`;
 }
 
 function buildCard(anime, rank) {
@@ -161,7 +160,7 @@ function startSlider() {
 async function loadSpotlight() {
   const heroInner = document.getElementById('hero-slides');
   try {
-    const data = await Kurovexa.spotlight();
+    const data = await Chanime.spotlight();
     spotlightData = noAdult(Array.isArray(data) ? data : (data.results || data.data || [])).slice(0, 10);
     if (!spotlightData.length) return;
     heroInner.innerHTML = spotlightData.map((a, i) => buildHeroSlide(a, i)).join('');
@@ -200,14 +199,12 @@ window.loadSidebar = async function loadSidebar() {
         <div class="sidebar-tab active" style="cursor: default; text-align: center; width: 100%;">Top Airing</div>
     </div>
     <div id="sidebar-list">
-        <p style="color:var(--text-muted);padding:16px 0;text-align:center;">Loading...</p>
+        <div class="loading-center"><img src="assets/loading.gif" alt="Loading" width="32" height="32"><span>Loading...</span></div>
     </div>
   `;
-
   const listEl = document.getElementById('sidebar-list');
-
   try {
-    const data = await Kurovexa.trending(1, 10);
+    const data = await Chanime.trending(1, 10);
     const items = noAdult(Array.isArray(data) ? data : (data.results || data.data || [])).slice(0, 10);
 
     if (!items.length) {
@@ -262,7 +259,7 @@ function initSearch() {
       if (q.length < 2) { box.classList.remove('open'); return; }
       searchTimer = setTimeout(async () => {
         try {
-          const data = await Kurovexa.suggest(q);
+          const data = await Chanime.suggest(q);
           const items = noAdult(Array.isArray(data) ? data : (data.suggestions || data.results || data.data || []));
           if (!items.length) { box.classList.remove('open'); return; }
           box.innerHTML = items.slice(0, 7).map(a => {
@@ -498,8 +495,8 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // Watch History Initialize
-  loadSection('row-trending', () => Kurovexa.trending(1, 20), true);
-  loadSection('row-popular', () => Kurovexa.popular(1, 20));
-  loadSection('row-upcoming', () => Kurovexa.upcoming(1, 20));
-  loadSection('row-recent', () => Kurovexa.recent(1, 20));
+  loadSection('row-trending', () => Chanime.trending(1, 20), true);
+  loadSection('row-popular', () => Chanime.popular(1, 20));
+  loadSection('row-upcoming', () => Chanime.upcoming(1, 20));
+  loadSection('row-recent', () => Chanime.recent(1, 20));
 });
