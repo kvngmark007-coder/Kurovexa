@@ -22,7 +22,7 @@ JWT_EXPIRY_DAYS = 7
 
 ANILIST_CLIENT_ID = os.getenv("ANILIST_CLIENT_ID", "YOUR_ANILIST_CLIENT_ID")
 ANILIST_CLIENT_SECRET = os.getenv("ANILIST_CLIENT_SECRET", "YOUR_ANILIST_CLIENT_SECRET")
-ANILIST_REDIRECT_URI = os.getenv("ANILIST_REDIRECT_URI", "http://localhost:5500/api/auth/anilist/callback")
+ANILIST_REDIRECT_URI = os.getenv("ANILIST_REDIRECT_URI", "https://chanime.vercel.app/api/auth/anilist/callback")
 
 RECAPTCHA_SECRET = os.getenv('RECAPTCHA_SECRET', '')
 
